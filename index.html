@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="authSection">
+        <div id="loginForm" class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="sub">Sign in to your account</p>
+            <input type="email" id="loginUserEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="login-btn" onclick="login()">Login</button>
+            <hr>
+            <p class="footer-text">Don't have an account?
+                <span onclick="showSignup()">Sign Up</span>
+            </p>
+        </div>
+        <div id="signupForm" class="login-card">
+            <h2>Create Account</h2>
+            <p class="sub">Join us today</p>
+            <input type="email" id="signupUserEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <button class="login-btn" onclick="signup()">Sign Up</button>
+            <hr>
+            <p class="footer-text">Already have an account?
+                <span onclick="showLogin()">Login</span>
+            </p>
+        </div>
+    </div>
+    <div id="appSection" style="display:none">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <span class="navbar-brand mb-0 h1">✦Resume Maker</span>
+
+                <div class="d-flex me-auto nav-tabs">
+                    <button class="nav-tab active" data-sec="basics" onclick="showSection('sec-basics')">Basics</button>
+                    <button class="nav-tab" data-sec="summary" onclick="showSection('sec-summary')">Summary</button>
+                    <button class="nav-tab" data-sec="experience"
+                        onclick="showSection('sec-experience')">Experience</button>
+                    <button class="nav-tab" data-sec="education"
+                        onclick="showSection('sec-education')">Education</button>
+                    <button class="nav-tab" data-sec="skills" onclick="showSection('sec-skills')">Skills</button>
+                    <button class="nav-tab" data-sec="design" onclick="showSection('sec-design')">Design</button>
+                </div>
+                <div class="d-flex nav-right">
+                    <span id="welcomeUser"></span>
+                    <button class="btn btn-sm" id="logoutBtn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+        <div class="main-layout">
+            <div class="form-panel" id="form-panel">
+                <div class="section visible" id="sec-basics">
+                    <div class="sec-header">
+                        <div>
+                            <div class="sec-title">Personal Info</div>
+                            <div class="sec-sub">Your contact details & headline</div>
+                        </div>
+                    </div>
+                    <div class="field"><label>Full Name</label><input id="f-name" placeholder="Jenny Grace"
+                            oninput="render()" /></div>
+                    <div class="field"><label>Job Title</label><input id="f-title" placeholder="Senior Web Developer"
+                            oninput="render()" /></div>
+                    <div class="row2">
+                        <div class="field"><label>Email</label><input id="f-email" type="email"
+                                placeholder="jenny@email.com" oninput="render()" /></div>
+                        <div class="field"><label>Phone</label><input id="f-phone" placeholder="+1 555 0000"
+                                oninput="render()" /></div>
+                    </div>
+                    <div class="row2">
+                        <div class="field"><label>Location</label><input id="f-location" placeholder="New York, NY"
+                                oninput="render()" /></div>
+                        <div class="field"><label>Website / LinkedIn</label><input id="f-website"
+                                placeholder="linkedin.com/in/jenny" oninput="render()" /></div>
+                    </div>
+                </div>
+                <div class="section" id="sec-summary" style="display:none">
+                    <div class="sec-header">
+                        <div>
+                            <div class="sec-title">Professional Summary</div>
+                            <div class="sec-sub">A short pitch about yourself</div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>About You</label>
+                        <textarea id="f-summary" rows="6"
+                            placeholder="Write 2–4 sentences about your experience, key strengths, and what you bring to a team..."
+                            oninput="render()"></textarea>
+                    </div>
+                </div>
+                <div class="section" id="sec-experience" style="display:none">
+                    <div class="sec-header">
+                        <div class="sec-title">Work Experience</div>
+                        <div class="sec-sub">List your most recent jobs first</div>
+                    </div>
+
+                    <div class="entries" id="exp-entries"></div>
+
+                    <button class="add-btn" onclick="addEntry('exp')">
+                        <span class="add-icon">＋</span> Add Position
+                    </button>
+                </div>
+                <div class="section" id="sec-education" style="display:none">
+                    <div class="sec-header">
+                        <div>
+                            <div class="sec-title">Education</div>
+                            <div class="sec-sub">Degrees, certifications, courses</div>
+                        </div>
+                    </div>
+                    <div class="entries" id="edu-entries"></div>
+                    <button class="add-btn" onclick="addEntry('edu')">
+                        <span class="add-icon">＋</span> Add Education
+                    </button>
+                </div>
+                <div class="section" id="sec-skills" style="display:none">
+                    <div class="sec-header">
+                        <div>
+                            <div class="sec-title">Skills & Languages</div>
+                            <div class="sec-sub">What you're good at</div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Skills <span class="label-hint">(comma-separated)</span></label>
+                        <input id="f-skills" placeholder="Figma, React, Leadership, SQL..." oninput="render()" />
+                    </div>
+                    <div id="lang-entries">
+                        <div class="lang-label">Languages</div>
+                    </div>
+                    <button class="add-btn" onclick="addEntry('lang')">
+                        <span class="add-icon">＋</span> Add Language
+                    </button>
+                </div>
+                <div class="section" id="sec-design" style="display:none">
+                    <div class="sec-header">
+                        <div>
+                            <div class="sec-title">Design & Template</div>
+                            <div class="sec-sub">Customize the look of your CV</div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Template Style</label>
+                        <div class="tpl-grid">
+                            <div class="tpl-card selected" data-tpl="classic" onclick="selectTemplate(this)">
+                                <div class="tpl-preview classic-prev">
+                                    <div class="tp-header"></div>
+                                    <div class="tp-body">
+                                        <div class="tp-sidebar"></div>
+                                        <div class="tp-main"></div>
+                                    </div>
+                                </div>
+                                <div class="tpl-name">Classic</div>
+                            </div>
+                            <div class="tpl-card" data-tpl="modern" onclick="selectTemplate(this)">
+                                <div class="tpl-preview modern-prev">
+                                    <div class="tp-stripe"></div>
+                                    <div class="tp-content">
+                                        <div class="tp-line thick"></div>
+                                        <div class="tp-line"></div>
+                                        <div class="tp-line short"></div>
+                                    </div>
+                                </div>
+                                <div class="tpl-name">Modern</div>
+                            </div>
+                            <div class="tpl-card" data-tpl="minimal" onclick="selectTemplate(this)">
+                                <div class="tpl-preview minimal-prev">
+                                    <div class="tp-line italic-line"></div>
+                                    <div class="tp-divider"></div>
+                                    <div class="tp-line"></div>
+                                    <div class="tp-line short"></div>
+                                </div>
+                                <div class="tpl-name">Minimal</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Accent Color</label>
+                        <div class="swatches">
+                            <div class="swatch" style="background:#25a36f;" data-color="#25a36f"
+                                onclick="selectColor(this)" title="Emerald"></div>
+                            <div class="swatch selected" style="background:#0f0e0d;" data-color="#0f0e0d"
+                                onclick="selectColor(this)" title="Ink"></div>
+                            <div class="swatch" style="background:#c8502a;" data-color="#c8502a"
+                                onclick="selectColor(this)" title="Terracotta"></div>
+                            <div class="swatch" style="background:#2a6b8f;" data-color="#2a6b8f"
+                                onclick="selectColor(this)" title="Ocean"></div>
+                            <div class="swatch" style="background:#7b4a9e;" data-color="#7b4a9e"
+                                onclick="selectColor(this)" title="Violet"></div>
+                            <div class="swatch" style="background:#b8860b;" data-color="#b8860b"
+                                onclick="selectColor(this)" title="Gold"></div>
+                            <div class="swatch" style="background:#c0392b;" data-color="#c0392b"
+                                onclick="selectColor(this)" title="Crimson"></div>
+                            <div class="swatch" style="background:#1a5276;" data-color="#1a5276"
+                                onclick="selectColor(this)" title="Navy"></div>
+                        </div>
+                        <div class="custom-color-row">
+                            <span class="custom-label">Custom color</span>
+                            <input type="color" id="custom-color" value="#0f0e0d"
+                                onchange="applyCustomColor(this.value)" />
+                        </div>
+                    </div>
+
+                    <div class="clear-section">
+                        <button class="clear-btn" onclick="clearAll()">Clear All Data</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="preview-panel">
+                <div class="preview-toolbar">
+                    <span class="preview-label">Live Preview</span>
+                    <div class="zoom-hint">A4 · 794px wide</div>
+                </div>
+                <div class="preview-scroll">
+                    <div id="cv-sheet" class="tpl-classic"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
